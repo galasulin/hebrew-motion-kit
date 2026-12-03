@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hebrew-motion-kit · Hebrew RTL motion graphics in code</title>
+<meta name="description" content="Short Hebrew videos rendered from code: 23 motion effects, 8 palettes, 7 transitions, RTL captions. HTML stage, Playwright, ffmpeg.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--line:rgba(255,255,255,.09);--ink:#f4f6fb;--sub:#9aa3b8;--acc:#c6f432;--acc2:#7cf0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Heebo,Arial,sans-serif;line-height:1.55}
+a{color:var(--acc2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 10px}
+header img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.nav{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 0}
+.nav b{font-size:18px}.nav span a{margin-inline-start:14px;text-decoration:none;color:var(--sub)}
+h2{font-size:28px;margin:48px 0 6px}h2 small{display:block;font-size:15px;color:var(--sub);font-weight:400;margin-top:4px}
+.he{direction:rtl;text-align:right;font-family:Heebo,"Segoe UI",Arial,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.stat b{font-size:30px;display:block;color:var(--acc)}.stat span{color:var(--sub);font-size:14px}
+.grid{display:grid;gap:14px;margin-top:18px}
+.fx{grid-template-columns:repeat(5,1fr)}.vids{grid-template-columns:repeat(4,1fr)}
+figure{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+figure video{width:100%;display:block;background:#000;aspect-ratio:9/16;object-fit:cover}
+figure.wide video{aspect-ratio:4/5}
+figcaption{padding:10px 12px;font-size:14px}figcaption b{display:block;color:var(--ink)}figcaption span{color:var(--sub)}
+.arch{width:100%;border-radius:16px;border:1px solid var(--line);margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:start;vertical-align:top}th{color:var(--sub);font-weight:600}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.92em;color:var(--acc2)}
+pre{background:#070b17;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;margin-top:12px;font-size:13px}
+footer{padding:50px 0 40px;color:var(--sub);font-size:14px;text-align:center}
+@media(max-width:900px){.fx{grid-template-columns:repeat(2,1fr)}.vids{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><b>hebrew-motion-kit</b><span><a href="#effects">Effects</a><a href="#videos">Videos</a><a href="#pipeline">Pipeline</a><a href="https://github.com/galasulin/hebrew-motion-kit">GitHub</a></span></div>
+<header><img src="docs/showcase/hero.png" alt="hebrew-motion-kit"></header>
+
+<p style="margin-top:22px;font-size:19px">Short Hebrew videos rendered from code: one HTML stage, a pure <code>render(t)</code> function, Playwright frame by frame, ffmpeg. The kit behind the videos I publish on LinkedIn.</p>
+<p class="he" style="margin-top:8px;color:var(--sub)">סרטונים קצרים בעברית שנבנים מקוד. זו הערכה שבה נבנים הסרטונים שאני מפרסם בלינקדאין. פיתוח בעזרת סוכני AI.</p>
+
+<div class="stats">
+<div class="stat"><b>23</b><span>motion effects</span></div>
+<div class="stat"><b>8</b><span>palettes</span></div>
+<div class="stat"><b>7</b><span>transitions</span></div>
+<div class="stat"><b>30 fps</b><span>frame by frame</span></div>
+<div class="stat"><b>7</b><span>published videos</span></div>
+</div>
+
+<h2 id="effects">The effects library<small>Every clip is 3-5 seconds, cut from the kit's own showreel.</small></h2>
+<div class="grid fx">
+<figure><video src="clips/orbit.mp4" poster="clips/orbit.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>orbit</b><span>icons circle a hero with depth</span></figcaption></figure>
+<figure><video src="clips/checklist-pop-tally.mp4" poster="clips/checklist-pop-tally.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>checklist pop / tally</b><span>rows pop, checks draw, x/n counter</span></figcaption></figure>
+<figure><video src="clips/headline-storm.mp4" poster="clips/headline-storm.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>headline storm</b><span>words fly in and lock into a headline</span></figcaption></figure>
+<figure><video src="clips/zoom-portal.mp4" poster="clips/zoom-portal.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>zoom portal</b><span>a glowing ring opens the next scene</span></figcaption></figure>
+<figure><video src="clips/growth-curve.mp4" poster="clips/growth-curve.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>growth curve</b><span>self-drawing line with a live number</span></figcaption></figure>
+<figure><video src="clips/paper-cutout.mp4" poster="clips/paper-cutout.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>paper cutout</b><span>torn cards, stop-motion jitter</span></figcaption></figure>
+<figure><video src="clips/liquid-glass.mp4" poster="clips/liquid-glass.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>liquid glass</b><span>frosted card with a specular sweep</span></figcaption></figure>
+<figure><video src="clips/frame-break.mp4" poster="clips/frame-break.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>frame break</b><span>a character pops out of its frame</span></figcaption></figure>
+<figure><video src="clips/digital-zoom.mp4" poster="clips/digital-zoom.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>digital zoom</b><span>focus box, click, zoom into a control</span></figcaption></figure>
+<figure><video src="clips/phone-mockup.mp4" poster="clips/phone-mockup.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>phone mockup</b><span>a phone with a live notification</span></figcaption></figure>
+</div>
+<p style="margin-top:14px;color:var(--sub)">Also in the kit: <code>rgbSplit</code>, <code>lightSweep</code>, <code>odometer</code>, <code>spotlight</code>, <code>ticker</code>, <code>adminConsole</code>, <code>orbBuddy</code>, <code>punch</code>, <code>shake</code>, <code>stampScale</code>, <code>glowField</code>, <code>heroImg</code>. Transitions: <code>zoom</code>, <code>whip</code>, <code>slideUp</code>, <code>iris</code>, <code>flip</code>, <code>drop</code>, <code>blurPop</code>.</p>
+
+<h2 id="videos">Published videos<small>All seven were published publicly on LinkedIn. Press play for sound.</small></h2>
+<div class="grid vids">
+<figure><video src="videos/dots.mp4" poster="videos/dots.jpg" controls playsinline preload="none"></video><figcaption><b>AI agents on by default</b><span>27 s · midnight</span></figcaption></figure>
+<figure><video src="videos/vcenter.mp4" poster="videos/vcenter.jpg" controls playsinline preload="none"></video><figcaption><b>Three bypasses, one component</b><span>30 s · amber</span></figcaption></figure>
+<figure><video src="videos/ergo.mp4" poster="videos/ergo.jpg" controls playsinline preload="none"></video><figcaption><b>An open 1.1T model</b><span>28 s · mint</span></figcaption></figure>
+<figure><video src="videos/encryption.mp4" poster="videos/encryption.jpg" controls playsinline preload="none"></video><figcaption><b>"AI broke encryption?"</b><span>38 s · neon</span></figcaption></figure>
+<figure><video src="videos/openshell.mp4" poster="videos/openshell.jpg" controls playsinline preload="none"></video><figcaption><b>Does your agent have an owner?</b><span>32 s · cobalt</span></figcaption></figure>
+<figure><video src="videos/offboarding.mp4" poster="videos/offboarding.jpg" controls playsinline preload="none"></video><figcaption><b>10 things on an employee's last day</b><span>45 s · paper</span></figcaption></figure>
+<figure class="wide"><video src="videos/blacknevas.mp4" poster="videos/blacknevas.jpg" controls playsinline preload="none"></video><figcaption><b>23 seconds</b><span>21 s · 4:5 · before the kit's first version</span></figcaption></figure>
+</div>
+
+<h2 id="pipeline">Pipeline<small>A pure function of time, rendered frame by frame.</small></h2>
+<img class="arch" src="docs/showcase/architecture.png" alt="Pipeline: script, kit, build and render, output and QA">
+<pre>python tools/build.py fxreel midnight
+python tools/render.py fxreel midnight stills:0.5,4,8,12,18,24
+python tools/render.py fxreel midnight
+python tools/sound.py fxreel midnight</pre>
+
+<h2>Technical parameters</h2>
+<table>
+<tr><th>Frame</th><td>1080×1920 (9:16) · 1080×1350 (4:5)</td></tr>
+<tr><th>Frame rate</th><td>30 fps, every frame rendered by <code>window.render(i / 30)</code></td></tr>
+<tr><th>Encode</th><td><code>libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart</code></td></tr>
+<tr><th>File-size target</th><td>Under 15 MB for a 20-45 s video (published: 2.3-11.4 MB)</td></tr>
+<tr><th>Sound</th><td>Synthesized music bed and cues, no third-party audio · mean about -22 dB, peak about -3 dB</td></tr>
+<tr><th>Kit</th><td>One file, 518 lines, no dependencies</td></tr>
+</table>
+
+<footer>Built by <a href="https://github.com/galasulin">Gal Asulin</a>, IT Manager · <a href="https://github.com/galasulin/hebrew-motion-kit">Source on GitHub</a></footer>
+</div>
+</body>
+</html>

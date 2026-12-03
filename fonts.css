@@ -1,0 +1,7 @@
+/* The kit addresses four families by short names: H (Hebrew sans), J (Latin display), FR (Hebrew serif), M (mono).
+   This file maps them to Google Fonts. For fully offline renders, replace each src with a local or base64 woff2. */
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Frank+Ruhl+Libre:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=block');
+@font-face{font-family:H;src:local('Heebo')}
+@font-face{font-family:J;src:local('Plus Jakarta Sans')}
+@font-face{font-family:FR;src:local('Frank Ruhl Libre')}
+@font-face{font-family:M;src:local('JetBrains Mono')}
