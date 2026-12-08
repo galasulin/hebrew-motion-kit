@@ -23,14 +23,23 @@
 | | |
 |---|---|
 | **מה זה** | ערכת אנימציה לסרטונים אנכיים ו-4:5 בעברית, שמרונדרים בדפדפן בלי ממשק |
-| **מצב** | בשימוש שוטף: 7 סרטונים פורסמו בלינקדאין בין 29.11 ל-03.12.2026 |
+| **מצב** | בשימוש שוטף: סרטונים מתפרסמים בלינקדאין מאז 29.11.2026, וארבעה מהם בגלריה למטה |
 | **טכנולוגיה** | ‏HTML ‏+ CSS ‏+ JavaScript נקי · Python · ‏Playwright ‏(Chromium) · ‏ffmpeg ‏(libx264) · ‏NumPy לסאונד המסונתז |
 | **פלט** | ‏1080×1920 ‏(9:16) או 1080×1350 ‏(4:5), ‏30 פריימים בשנייה, H.264, ‏20 עד 60 שניות |
 | **איך זה נבנה** | פיתוח בעזרת סוכני AI, לפי הכללים שלי: כל סצנה נבדקת על דף תמונות לפני הרינדור המלא |
 
-| 23 | 8 | 7 | 30 fps | 7 |
+| 23 | 8 | 7 | 30 fps | 4 |
 |:-:|:-:|:-:|:-:|:-:|
-| **אפקטים** | **פלטות** | **מעברים** | **פריים אחרי פריים** | **סרטונים שפורסמו** |
+| **אפקטים** | **פלטות** | **מעברים** | **פריים אחרי פריים** | **דוגמאות שפורסמו** |
+
+## מה חדש · 12.2026
+
+- **פורמט מגיש.** מגיש חתוך עומד בתחתית המסגרת, והסיפור רץ מעליו כמסך מפוצל. כלל הפריסה בנוי פנימה: כותרות, מספרים וכרטיסים יושבים בחצי העליון ולצד המגיש, אף פעם לא על הפנים. דוגמה: [`examples/presenter-news.js`](examples/presenter-news.js) (היא מציירת צללית ניטרלית עד שמספקים `assets/avatarCut.png`).
+- **זהות של סדרה.** תגית סדרה קבועה בפינה של כל פרק, ופתיחה שממלאת את המסגרת מהשנייה הראשונה, כך שהפריים הראשון משמש גם כתמונה הממוזערת של הסרטון.
+- **גופנים בתוך הריפו.** ארבע המשפחות נמצאות עכשיו ב-`fonts/` (רישיון SIL Open Font), ו-`build.py` מטמיע אותן בבמה, כך שרינדור נראה אותו דבר גם בלי רשת ובכל מחשב.
+- **גלריית הדוגמאות צומצמה לארבעה סרטונים.** שלוש דוגמאות קודמות הוסרו, כי מופיעים בהן על המסך שמות של מוצרים ומותגים של צד שלישי.
+
+מוזיקה **לא** כלולה בריפו. ‏`sound.py` מסנתז בעצמו מוזיקת רקע ואפקטים; מי שרוצה רצועה מופקת צריך לספק אחת ברישיון שמתיר את השימוש.
 
 ## ספריית האפקטים
 
@@ -50,6 +59,15 @@
 <td valign="top"><a href="clips/frame-break.mp4"><img src="clips/frame-break.jpg" width="100%"></a><br><sub><b>frame break</b><br>דמות שיוצאת מעל המסגרת שלה</sub></td>
 <td valign="top"><a href="clips/digital-zoom.mp4"><img src="clips/digital-zoom.jpg" width="100%"></a><br><sub><b>digital zoom</b><br>מסגרת פוקוס, קליק של סמן, זום אל הפקד</sub></td>
 <td valign="top"><a href="clips/phone-mockup.mp4"><img src="clips/phone-mockup.jpg" width="100%"></a><br><sub><b>phone mockup</b><br>טלפון עם התראה חיה</sub></td>
+</tr>
+</table>
+
+**פורמטים חדשים (דצמבר 2026)**, מרונדרים מ-`examples/presenter-news.js` עם מגיש ממלא מקום:
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="clips/series-opening.mp4"><img src="clips/series-opening.jpg" width="100%"></a><br><sub><b>פתיחת סדרה</b><br>תגית סדרה קבועה, מסגרת מלאה מהשנייה הראשונה</sub></td>
+<td width="20%" valign="top"><a href="clips/presenter-split.mp4"><img src="clips/presenter-split.jpg" width="100%"></a><br><sub><b>מגיש + מסך מפוצל</b><br>הסיפור למעלה, המגיש למטה, בלי טקסט על הפנים</sub></td>
 </tr>
 </table>
 
@@ -118,7 +136,7 @@ python tools/sound.py fxreel midnight          # -> out/fxreel-midnight-sound.mp
 | קצב פריימים | ‏30 בשנייה, כל פריים מרונדר על ידי `window.render(i / 30)` |
 | צילום | ‏Playwright Chromium, עמוד אחד בגודל המסגרת, פריימים ב-JPEG באיכות 94 |
 | קידוד | ‏ffmpeg ‏`libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart` |
-| יעד גודל קובץ | פחות מ-15MB לסרטון של 20-45 שניות (שבעת הסרטונים שפורסמו שוקלים 2.3 עד 11.4MB) |
+| יעד גודל קובץ | פחות מ-15MB לסרטון של 20-45 שניות (הדוגמאות שפורסמו שוקלות 2.3 עד 7.2MB) |
 | אורך | ‏20 עד 60 שניות לפיד |
 | סאונד | ‏`sound.py`: מוזיקת רקע ואפקטים מסונתזים (`whoosh`, ‏`hit`, ‏`pop`, ‏`riser`, ‏`tick`, ‏`ding`, ‏`glitch`, ‏`stamp`) לפי רשימת רמזים ב-`<name>.sfx.json`, בלי אודיו של צד שלישי |
 | בדיקת עוצמה | ‏`ffmpeg -af volumedetect`: ממוצע בסביבות ‎-22dB, שיא בסביבות ‎-3dB |
@@ -137,20 +155,14 @@ python tools/sound.py fxreel midnight          # -> out/fxreel-midnight-sound.mp
 
 ## סרטוני דוגמה
 
-כל שבעת הסרטונים פורסמו בפומבי בלינקדאין שלי. לחיצה מנגנת.
+כל ארבעת הסרטונים פורסמו בפומבי בלינקדאין שלי. לחיצה מנגנת.
 
 <table>
 <tr>
-<td width="25%" valign="top"><a href="videos/dots.mp4"><img src="videos/dots.jpg" width="100%"></a><br><sub><b>סוכני AI שמופעלים כברירת מחדל</b> · 27 שנ' · midnight</sub></td>
 <td width="25%" valign="top"><a href="videos/vcenter.mp4"><img src="videos/vcenter.jpg" width="100%"></a><br><sub><b>שלוש עקיפות, רכיב אחד</b> · 30 שנ' · amber</sub></td>
 <td width="25%" valign="top"><a href="videos/ergo.mp4"><img src="videos/ergo.jpg" width="100%"></a><br><sub><b>מודל פתוח של 1.1T</b> · 28 שנ' · mint</sub></td>
-<td width="25%" valign="top"><a href="videos/encryption.mp4"><img src="videos/encryption.jpg" width="100%"></a><br><sub><b>"AI שבר הצפנה?"</b> · 38 שנ' · neon</sub></td>
-</tr>
-<tr>
-<td valign="top"><a href="videos/openshell.mp4"><img src="videos/openshell.jpg" width="100%"></a><br><sub><b>לסוכן שלכם יש בעלים?</b> · 32 שנ' · cobalt</sub></td>
-<td valign="top"><a href="videos/offboarding.mp4"><img src="videos/offboarding.jpg" width="100%"></a><br><sub><b>10 דברים ביום שעובד עוזב</b> · 45 שנ' · paper</sub></td>
-<td valign="top"><a href="videos/blacknevas.mp4"><img src="videos/blacknevas.jpg" width="100%"></a><br><sub><b>23 שניות</b> · 21 שנ' · 4:5 · אותו צינור, לפני הגרסה הראשונה של הערכה</sub></td>
-<td></td>
+<td width="25%" valign="top"><a href="videos/offboarding.mp4"><img src="videos/offboarding.jpg" width="100%"></a><br><sub><b>10 דברים ביום שעובד עוזב</b> · 45 שנ' · paper</sub></td>
+<td width="25%" valign="top"><a href="videos/blacknevas.mp4"><img src="videos/blacknevas.jpg" width="100%"></a><br><sub><b>23 שניות</b> · 21 שנ' · 4:5 · אותו צינור, לפני הגרסה הראשונה של הערכה</sub></td>
 </tr>
 </table>
 
@@ -171,7 +183,9 @@ tools/music2.py          alternative music bed
 examples/fxreel.js       the showreel script (every effect in one 40 s video) + its cue list
 fonts.css                font families H / J / FR / M
 clips/                   3-5 s clip and poster per effect
-videos/                  the seven published videos and their posters
+videos/                  the published sample videos and their posters
+fonts/                   the four font families (SIL Open Font License)
+examples/presenter-news.js  presenter + split-screen example with a series tag
 docs/showcase/           hero and pipeline images
 index.html               the live gallery (GitHub Pages)
 ```

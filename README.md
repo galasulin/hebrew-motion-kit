@@ -21,14 +21,23 @@
 | | |
 |---|---|
 | **What** | A motion-graphics kit for vertical and 4:5 videos in Hebrew, rendered in a headless browser |
-| **Status** | In regular use: 7 videos published on LinkedIn between 29.11 and 03.12.2026 |
+| **Status** | In regular use: videos published on LinkedIn since 29.11.2026; four of them are in the gallery below |
 | **Stack** | HTML + CSS + vanilla JavaScript · Python · Playwright (Chromium) · ffmpeg (libx264) · NumPy for the synthesized sound |
 | **Output** | 1080×1920 (9:16) or 1080×1350 (4:5), 30 fps, H.264, 20-60 s |
 | **How it is built** | Developed with AI coding agents, under my rules: every scene is checked on a stills sheet before the full render |
 
-| 23 | 8 | 7 | 30 fps | 7 |
+| 23 | 8 | 7 | 30 fps | 4 |
 |:-:|:-:|:-:|:-:|:-:|
-| **effects** | **palettes** | **transitions** | **frame by frame** | **published videos** |
+| **effects** | **palettes** | **transitions** | **frame by frame** | **published samples** |
+
+## What's new · 12.2026
+
+- **A presenter format.** A cut-out presenter stands at the bottom of the frame while the story plays above it, as a split screen. The layout rule is built in: headlines, numbers and cards sit in the top half and beside the presenter, never over the face. Example: [`examples/presenter-news.js`](examples/presenter-news.js) (it draws a neutral silhouette until you supply `assets/avatarCut.png`).
+- **A series identity.** A fixed series tag in the corner of every episode, and an opening that fills the frame from the first second, so the first frame works as the video's thumbnail.
+- **Self-contained fonts.** The four families now ship in `fonts/` (SIL Open Font License) and `build.py` inlines them into the stage, so a render looks the same offline and on any machine.
+- **Sample gallery trimmed to four videos.** Three earlier samples were removed because they show third-party product and brand names on screen.
+
+Music is **not** included in this repository. `sound.py` synthesizes its own music bed and effects; if you want a produced track instead, supply one under a licence that allows it.
 
 ## The effects library
 
@@ -48,6 +57,15 @@ Every clip below is 3-5 seconds, cut from the kit's own showreel. Click a frame 
 <td valign="top"><a href="clips/frame-break.mp4"><img src="clips/frame-break.jpg" width="100%"></a><br><sub><b>frame break</b><br>a character pops out over its frame</sub></td>
 <td valign="top"><a href="clips/digital-zoom.mp4"><img src="clips/digital-zoom.jpg" width="100%"></a><br><sub><b>digital zoom</b><br>focus box, cursor click, zoom into a control</sub></td>
 <td valign="top"><a href="clips/phone-mockup.mp4"><img src="clips/phone-mockup.jpg" width="100%"></a><br><sub><b>phone mockup</b><br>phone with a live notification</sub></td>
+</tr>
+</table>
+
+**New formats (December 2026)**, rendered from `examples/presenter-news.js` with a placeholder presenter:
+
+<table>
+<tr>
+<td width="20%" valign="top"><a href="clips/series-opening.mp4"><img src="clips/series-opening.jpg" width="100%"></a><br><sub><b>series opening</b><br>a fixed series tag, the frame full from the first second</sub></td>
+<td width="20%" valign="top"><a href="clips/presenter-split.mp4"><img src="clips/presenter-split.jpg" width="100%"></a><br><sub><b>presenter + split screen</b><br>the story on top, the presenter at the bottom, no text over the face</sub></td>
 </tr>
 </table>
 
@@ -123,7 +141,7 @@ Copy `examples/fxreel.js` to `videos/fxreel.js` first. Optional images go in `as
 | Frame rate | 30 fps, every frame rendered by `window.render(i / 30)` |
 | Capture | Playwright Chromium, one page sized to the frame, JPEG frames at quality 94 |
 | Encode | ffmpeg `libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart` |
-| File-size target | Under 15 MB for a 20-45 s video (the seven published videos are 2.3-11.4 MB) |
+| File-size target | Under 15 MB for a 20-45 s video (the published samples are 2.3-7.2 MB) |
 | Length | 20-60 s for the feed |
 | Sound | `sound.py`: synthesized music bed and cues (`whoosh`, `hit`, `pop`, `riser`, `tick`, `ding`, `glitch`, `stamp`) from a `<name>.sfx.json` cue list, no third-party audio |
 | Loudness check | `ffmpeg -af volumedetect`: mean about -22 dB, peak about -3 dB |
@@ -142,20 +160,14 @@ Copy `examples/fxreel.js` to `videos/fxreel.js` first. Optional images go in `as
 
 ## Sample videos
 
-All seven were published publicly on my LinkedIn. Click to play.
+All four were published publicly on my LinkedIn. Click to play.
 
 <table>
 <tr>
-<td width="25%" valign="top"><a href="videos/dots.mp4"><img src="videos/dots.jpg" width="100%"></a><br><sub><b>AI agents on by default</b> · 27 s · midnight</sub></td>
 <td width="25%" valign="top"><a href="videos/vcenter.mp4"><img src="videos/vcenter.jpg" width="100%"></a><br><sub><b>Three bypasses, one component</b> · 30 s · amber</sub></td>
 <td width="25%" valign="top"><a href="videos/ergo.mp4"><img src="videos/ergo.jpg" width="100%"></a><br><sub><b>An open 1.1T model</b> · 28 s · mint</sub></td>
-<td width="25%" valign="top"><a href="videos/encryption.mp4"><img src="videos/encryption.jpg" width="100%"></a><br><sub><b>"AI broke encryption?"</b> · 38 s · neon</sub></td>
-</tr>
-<tr>
-<td valign="top"><a href="videos/openshell.mp4"><img src="videos/openshell.jpg" width="100%"></a><br><sub><b>Does your agent have an owner?</b> · 32 s · cobalt</sub></td>
-<td valign="top"><a href="videos/offboarding.mp4"><img src="videos/offboarding.jpg" width="100%"></a><br><sub><b>10 things on an employee's last day</b> · 45 s · paper</sub></td>
-<td valign="top"><a href="videos/blacknevas.mp4"><img src="videos/blacknevas.jpg" width="100%"></a><br><sub><b>23 seconds</b> · 21 s · 4:5 · the same pipeline, before the kit's first version</sub></td>
-<td></td>
+<td width="25%" valign="top"><a href="videos/offboarding.mp4"><img src="videos/offboarding.jpg" width="100%"></a><br><sub><b>10 things on an employee's last day</b> · 45 s · paper</sub></td>
+<td width="25%" valign="top"><a href="videos/blacknevas.mp4"><img src="videos/blacknevas.jpg" width="100%"></a><br><sub><b>23 seconds</b> · 21 s · 4:5 · the same pipeline, before the kit's first version</sub></td>
 </tr>
 </table>
 
@@ -174,7 +186,9 @@ tools/music2.py          alternative music bed
 examples/fxreel.js       the showreel script (every effect in one 40 s video) + its cue list
 fonts.css                font families H / J / FR / M
 clips/                   3-5 s clip and poster per effect
-videos/                  the seven published videos and their posters
+videos/                  the published sample videos and their posters
+fonts/                   the four font families (SIL Open Font License)
+examples/presenter-news.js  presenter + split-screen example with a series tag
 docs/showcase/           hero and pipeline images
 index.html               the live gallery (GitHub Pages)
 ```

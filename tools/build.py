@@ -7,6 +7,9 @@ import base64, os, sys
 name, palette = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else 'paper')
 W, H = (1080, 1920)
 fonts = open('fonts.css', encoding='utf-8').read()
+# inline every url(fonts/...) as base64, so the built HTML works from any folder and offline
+import re as _re
+fonts = _re.sub(r"url\((fonts/[^)]+\.woff2)\)", lambda m: "url(data:font/woff2;base64," + base64.b64encode(open(m.group(1), 'rb').read()).decode() + ")", fonts)
 kit = open('kit/gal-video-kit.js', encoding='utf-8').read()
 vid = open(f'videos/{name}.js', encoding='utf-8').read()
 uri = lambda p: 'data:image/png;base64,' + base64.b64encode(open(p, 'rb').read()).decode()

@@ -46,7 +46,7 @@ footer{padding:50px 0 40px;color:var(--sub);font-size:14px;text-align:center}
 <div class="stat"><b>8</b><span>palettes</span></div>
 <div class="stat"><b>7</b><span>transitions</span></div>
 <div class="stat"><b>30 fps</b><span>frame by frame</span></div>
-<div class="stat"><b>7</b><span>published videos</span></div>
+<div class="stat"><b>4</b><span>published samples</span></div>
 </div>
 
 <h2 id="effects">The effects library<small>Every clip is 3-5 seconds, cut from the kit's own showreel.</small></h2>
@@ -62,15 +62,18 @@ footer{padding:50px 0 40px;color:var(--sub);font-size:14px;text-align:center}
 <figure><video src="clips/digital-zoom.mp4" poster="clips/digital-zoom.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>digital zoom</b><span>focus box, click, zoom into a control</span></figcaption></figure>
 <figure><video src="clips/phone-mockup.mp4" poster="clips/phone-mockup.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>phone mockup</b><span>a phone with a live notification</span></figcaption></figure>
 </div>
+<h2>New formats · 12.2026<small>Rendered from examples/presenter-news.js with a placeholder presenter.</small></h2>
+<div class="grid fx">
+<figure><video src="clips/series-opening.mp4" poster="clips/series-opening.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>series opening</b><span>fixed series tag, full frame from the first second</span></figcaption></figure>
+<figure><video src="clips/presenter-split.mp4" poster="clips/presenter-split.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption><b>presenter + split screen</b><span>story on top, presenter below, no text over the face</span></figcaption></figure>
+</div>
+<p style="margin-top:14px;color:var(--sub)">Music is not included: sound.py synthesizes its own bed and effects. Supply a produced track only under a licence that allows it.</p>
 <p style="margin-top:14px;color:var(--sub)">Also in the kit: <code>rgbSplit</code>, <code>lightSweep</code>, <code>odometer</code>, <code>spotlight</code>, <code>ticker</code>, <code>adminConsole</code>, <code>orbBuddy</code>, <code>punch</code>, <code>shake</code>, <code>stampScale</code>, <code>glowField</code>, <code>heroImg</code>. Transitions: <code>zoom</code>, <code>whip</code>, <code>slideUp</code>, <code>iris</code>, <code>flip</code>, <code>drop</code>, <code>blurPop</code>.</p>
 
-<h2 id="videos">Published videos<small>All seven were published publicly on LinkedIn. Press play for sound.</small></h2>
+<h2 id="videos">Published videos<small>All four were published publicly on LinkedIn. Press play for sound.</small></h2>
 <div class="grid vids">
-<figure><video src="videos/dots.mp4" poster="videos/dots.jpg" controls playsinline preload="none"></video><figcaption><b>AI agents on by default</b><span>27 s · midnight</span></figcaption></figure>
 <figure><video src="videos/vcenter.mp4" poster="videos/vcenter.jpg" controls playsinline preload="none"></video><figcaption><b>Three bypasses, one component</b><span>30 s · amber</span></figcaption></figure>
 <figure><video src="videos/ergo.mp4" poster="videos/ergo.jpg" controls playsinline preload="none"></video><figcaption><b>An open 1.1T model</b><span>28 s · mint</span></figcaption></figure>
-<figure><video src="videos/encryption.mp4" poster="videos/encryption.jpg" controls playsinline preload="none"></video><figcaption><b>"AI broke encryption?"</b><span>38 s · neon</span></figcaption></figure>
-<figure><video src="videos/openshell.mp4" poster="videos/openshell.jpg" controls playsinline preload="none"></video><figcaption><b>Does your agent have an owner?</b><span>32 s · cobalt</span></figcaption></figure>
 <figure><video src="videos/offboarding.mp4" poster="videos/offboarding.jpg" controls playsinline preload="none"></video><figcaption><b>10 things on an employee's last day</b><span>45 s · paper</span></figcaption></figure>
 <figure class="wide"><video src="videos/blacknevas.mp4" poster="videos/blacknevas.jpg" controls playsinline preload="none"></video><figcaption><b>23 seconds</b><span>21 s · 4:5 · before the kit's first version</span></figcaption></figure>
 </div>
@@ -87,7 +90,7 @@ python tools/sound.py fxreel midnight</pre>
 <tr><th>Frame</th><td>1080×1920 (9:16) · 1080×1350 (4:5)</td></tr>
 <tr><th>Frame rate</th><td>30 fps, every frame rendered by <code>window.render(i / 30)</code></td></tr>
 <tr><th>Encode</th><td><code>libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart</code></td></tr>
-<tr><th>File-size target</th><td>Under 15 MB for a 20-45 s video (published: 2.3-11.4 MB)</td></tr>
+<tr><th>File-size target</th><td>Under 15 MB for a 20-45 s video (published samples: 2.3-7.2 MB)</td></tr>
 <tr><th>Sound</th><td>Synthesized music bed and cues, no third-party audio · mean about -22 dB, peak about -3 dB</td></tr>
 <tr><th>Kit</th><td>One file, 518 lines, no dependencies</td></tr>
 </table>
